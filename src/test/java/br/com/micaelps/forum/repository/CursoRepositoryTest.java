@@ -35,4 +35,16 @@ public class CursoRepositoryTest {
         Assert.assertNotNull(curso);
         Assert.assertEquals(nomeCurso, curso.getNome());
     }
+
+    @Test
+    public void DeveriaSalvarERecuperarAvaliacaoDoCurso(){
+        Curso curso = new Curso();
+        curso.setNome("Spring Boot");
+        curso.setAvaliacao(4);
+        Curso salvo = em.persist(curso);
+
+        Curso encontrado = repo.findById(salvo.getId()).get();
+
+        Assert.assertEquals(Integer.valueOf(4), encontrado.getAvaliacao());
+    }
 }
