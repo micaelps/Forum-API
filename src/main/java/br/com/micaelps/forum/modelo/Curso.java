@@ -12,7 +12,8 @@ public class Curso {
 	private Long id;
 	private String nome;
 	private String categoria;
-	
+	private Integer avaliacao;
+
 	@Override
 	public int hashCode() {
 		final int prime = 31;
@@ -60,6 +61,14 @@ public class Curso {
 
 	public void setCategoria(String categoria) {
 		this.categoria = categoria;
+	}
+
+	public Integer getAvaliacao() {
+		return avaliacao;
+	}
+
+	public void setAvaliacao(Integer avaliacao) {
+		this.avaliacao = avaliacao;
 	}
 
 }
